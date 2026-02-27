@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Funmilade 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#1a1a1a,#3a0f2e,#5c1b3b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Reveal Screen */
+.reveal{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    z-index:10;
+    transition:1s;
+    color:white;
+}
+
+.reveal h2{
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{opacity:0.5;}
+    50%{opacity:1;}
+    100%{opacity:0.5;}
+}
+
+/* Card */
+.card{
+    background:white;
+    color:#444;
+    width:380px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,0.5);
+    display:none;
+    animation:fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Glowing Name */
+.glow{
+    font-size:26px;
+    color:#ff4d88;
+    text-shadow:
+        0 0 5px #ff4d88,
+        0 0 10px #ff4d88,
+        0 0 20px #ff4d88,
+        0 0 40px #ff1a75;
+    margin-bottom:10px;
+}
+
+/* Image Fade */
+.photo{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:15px auto;
+    opacity:0;
+    animation:fadePhoto 3s forwards;
+}
+
+@keyframes fadePhoto{
+    to{opacity:1;}
+}
+
+.line{
+    width:70px;
+    height:4px;
+    background:#5c1b3b;
+    margin:10px auto 20px;
+    border-radius:10px;
+}
+
+.message{
+    font-size:14px;
+    line-height:1.7;
+    text-align:left;
+    min-height:120px;
+}
+
+.footer{
+    margin-top:25px;
+    font-size:12px;
+    color:#888;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-10px;
+    color:#ff4d88;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(0.8);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh) scale(5);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="reveal" onclick="startSurprise()">
+    <h2>Click to Reveal Something Special 💖</h2>
+</div>
+
+<div class="card" id="card">
+
+    <div class="glow">Funmilade ✨</div>
+
+    <!-- Her Picture -->
+    <img src="funmi.jpg" class="photo" alt="funmilade">
+
+    <div class="line"></div>
+
+    <div class="message" id="typedText"></div>
+
+    <div class="footer">
+        Designed by Dev-Martins 
+        <p>Bestie vibes
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const text = `
+There is something magical about you.
+
+Your beautiful dark glow carries elegance and quiet confidence.
+Your smile feels like peace after a long day.
+
+I admire your strength, your softness,
+and the way you shine without even trying.
+
+Being around you feels calm, safe, and special.
+And honestly… I’m grateful for you every single day.
+`;
+
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("typedText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+function startSurprise(){
+    document.querySelector(".reveal").style.opacity = "0";
+    setTimeout(() => {
+        document.querySelector(".reveal").style.display = "none";
+        document.getElementById("card").style.display = "block";
+        document.getElementById("bgMusic").play();
+        typeWriter();
+        createHearts();
+    },1000);
+}
+
+function createHearts(){
+    setInterval(()=>{
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },6000);
+
+    },500);
+}
+</script>
+
+</body>
+</html>
